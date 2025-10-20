@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="Exploring Real-time Semantic SLAM in Coral Reefs with MASt3R-SLAM">
+  <meta property="og:title" content="Exploring Real-time Semantic SLAM in Coral Reefs with MASt3R-SLAM" />
+  <meta property="og:description" content="The Coralscapes Dataset: Semantic Scene Understanding in Coral Reefs" />
+  <meta property="og:url" content="http://josauder.github.io/coralscapes_mast3r_slam" />
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="https://josauder.github.io/coralscapes/static/images/banner_image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+
+  <meta name="twitter:title" content="Exploring Real-time Semantic SLAM in Coral Reefs with MASt3R-SLAM">
+  <meta name="twitter:description" content="Exploring Real-time Semantic SLAM in Coral Reefs with MASt3R-SLAM">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="https://josauder.github.io/coralscapes/static/images/twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="science,scuba diving,deep learning,ai,red sea,israel,djibouti,jordan,sudan,coral reef">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>Coralscapes + MASt3R-SLAM</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+</head>
+
+<body>
+
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><b>Exploring Real-time Semantic SLAM in Coral Reefs with MASt3R-SLAM</b> <br>
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block">
+                <a href="https://josauder.github.io/" target="_blank">Jonathan Sauder</a>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=p3iJiLIAAAAJ&hl=en&oi=ao" target="_blank">Devis
+                  Tuia</a>
+              </span>
+              <br>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <p><br></p>
+                <a href="http://epfl.ch"><img src="static/images/epfl_bw.png" width="200px" margin-left="20px"
+                    margin-right="20px" alt="EPFL Logo" /></a>
+              </span>
+              <a href="http://trsc.org"><img src="static/images/trsc_bw.png" width="200px" margin-left="20px"
+                  margin-right="20px" alt="TRSC Logo" /></a>
+              <a href="http://www.epfl.ch/labs/eceo/"><img src="static/images/eceo_bw.png" width="200px"
+                  margin-left="20px" margin-right="20px" alt="ECEO Logo" /></a></span>
+            </div>
+            <!---TODO ECEO LOGO, and change logo from red/white invert, put pipeline image-->
+            <!--<div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2503.20000" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>ArXiv Pre-Print</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/eceo-epfl/coralscapesScripts" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/spaces/EPFL-ECEO/coralscapes_demo" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <img src="static/images/huggingface.svg" height="100px">
+                    </span>
+                    <span>Demo</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/EPFL-ECEO/coralscapes" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fa fa-arrow-down"></i>
+                    </span>
+                    <span>Download Dataset</span>
+                  </a>
+                </span>
+              </div>
+            </div>-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Teaser video-->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <!--<video poster="" id="tree" autoplay controls muted loop width="100%">
+          <source src="static/videos/trimmed_trimmed_smaller.mp4" type="video/mp4">
+        </video>-->
+        <img src="static/images/overview.png" alt="Overview" width="100%"/>
+        <img src="static/images/legend.png" alt="Legend of Coralscapes Classes" width="100%" />
+      </div>
+    </div>
+  </section>
+  <!-- End teaser video -->
+
+  <!-- Paper abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Abstract</h2>
+          <p class="subtitle">
+            Coral reefs are under unprecedented threat due to global anthropogenic climate change and local human activities, severely impacting communities relying on their services through food security or tourism income. To devise effective conservation strategies, scalable monitoring techniques are required: deep learning promises to drastically reduce the expert time used on manual analysis of coral reef survey im- agery. In particular, the combination of deep monocular simultaneous localization and mapping (SLAM) with semantic segmentation of video frames offers a new paradigm for rapid semantic mapping of coral reef transects with lowcost hardware. However, many learning-based SLAM systems are trained exclusively using in-air data from urban or indoor scenes, raising questions about their generalization ability to underwater environments. In this work, we explore the synergy between recent general-purpose semantic segmentation in reefs (Coralscapes) and current state-of-the-art in deep monocular SLAM (MASt3R-SLAM). By qualitative evaluation on 24 video transects, we find that reconstructions are of very high quality locally, but that relocalization and loop closure, as well as scale-drift remain open problems, and that camera calibration remains indispensable. Our findings suggests that there is a need high quality domain-specific 3D vision datasets to train 3D pointmap matching models for underwater scenes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h4 class="title is-3 has-text-centered">The Coralscapes Dataset:</h2>
+          </div>
+        </div>
+        <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- Arxiv PDF link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2503.20000" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>ArXiv Pre-Print</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/eceo-epfl/coralscapesScripts" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/spaces/EPFL-ECEO/coralscapes_demo" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <img src="static/images/huggingface.svg" height="100px">
+                    </span>
+                    <span>Demo</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/EPFL-ECEO/coralscapes" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fa fa-arrow-down"></i>
+                    </span>
+                    <span>Download Dataset</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+        <p>Use with the <a href="https://huggingface.co/docs/datasets/en/installation" target="_blank"><code>datasets</code></a> package in Python:</p>
+        <pre><code>from datasets import load_dataset
+dataset = load_dataset("EPFL-ECEO/coralscapes")
+image = dataset["test"][0]["image"]
+label = dataset["test"][0]["label"]</code></pre>
+    </div>
+  </section>
+  <section class="section  hero">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-three-fifths">
+          <h2 class="title is-3 has-text-centered">Effect of Rectification and Masking Unwanted Classes</h2>
+        </div>
+      </div>
+      <img src="static/images/effects2.png" alt="Legend of Coralscapes Classes" width="100%" />
+    </div>
+  </section>
+
+
+  <!-- End paper abstract -->
+
+
+  <!-- Image carousel -->
+  <!--<section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div id="results-carousel" class="carousel results-carousel has-text-centered">
+
+          
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/0.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/100.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/48.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/2.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/102.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/109.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/4.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/104.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/42.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/6.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/106.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/40.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/9.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/108.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/36.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/11.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/110.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/33.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/17.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/112.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/28.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/14.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/114.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/26.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/16.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/116.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+          <div class="item">
+            <img src="static/images/nice_screenshots_scaled/24.jpg" alt="Examples from Coralscapes" width="100%" />
+            <h2 class="subtitle has-text-centered">Examples from Coralscapes</h2>
+          </div>
+        </div>
+      </div>-->
+    </div>
+    </div>
+  </section>
+  <!-- End image carousel -->
+
+
+
+
+
+  <!-- Video carousel
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3">Robust to Challenging Scenes</h2>
+        <div id="results-carousel" class="carousel results-carousel">
+          <div class="item item-video1 has-text-centered">
+            <video poster="" id="video1" autoplay controls muted loop width="80%">
+              <source src="static/videos/diver_demo_fast_480.mov" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+              Robust to challenging caustics
+            </h2>
+          </div>
+          <div class="item item-video2 has-text-centered">
+            <video poster="" id="video2" autoplay controls muted loop width="80%">
+              <source src="static/videos/bad_vis_fast_480.mov" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+              Robust to low visibility
+            </h2>
+          </div>
+          <div class="item item-video3 has-text-centered">
+            <video poster="" id="video3" autoplay controls muted loop width="80%">
+              <source src="static/videos/deeper_reefs_demo_480.mov" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+              Robust to poor contrasts in deep waters
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3">Transnational Red Sea Center</h2>
+        <div class="content has-text-justified">
+          <p>The <u><a href="http://trsc.org">Transnational Red Sea Center</a></u> is a scientific research center
+            created in 2019 at the Ecole Polytechnique fédérale in Lausanne (EPFL) with the official support of the
+            Swiss Foreign Ministry. An independent and not-for-profit organization, the Center capitalizes on
+            Switzerland’s neutrality, its longstanding tradition of promoting dialogue and its reputation for scientific
+            excellence in order to bridge science and diplomacy for the future of coral reefs. In the Red Sea and
+            beyond.</p>
+        </div>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+
+            <div class="publication-video">
+              <iframe src="https://player.vimeo.com/video/903195229?h=011769df67" frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              <p><a href="https://vimeo.com/903195229">The Seven Brothers Mission / November 2023</a> from <a
+                  href="https://vimeo.com/trsc">TRSC</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{sauder2025coralscapesdatasetsemanticscene,
+  title={The Coralscapes Dataset: Semantic Scene Understanding in Coral Reefs},
+  author={Jonathan Sauder and Viktor Domazetoski and Guilhem Banc-Prandi and Gabriela Perna and Anders Meibom and Devis Tuia},
+  booktitle={Proceedings of the International Conference on Computer Vision Joint Workshop on Marine Vision},
+  year={2025}
+}</code></pre>
+    </div>
+  </section>
+  <!--End BibTex citation -->
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the of this website, we just ask that you link back to this page in the footer.
+              <br> This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Statcounter tracking code -->
+
+  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+  <!-- End of Statcounter Code -->
+
+</body>
+
+</html>
